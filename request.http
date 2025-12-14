@@ -1,0 +1,42 @@
+POST http://127.0.0.1:9002/causal/messages HTTP/1.1
+Content-Type: application/json
+
+{
+    "author": "Bob",
+    "content": "Bob reply to Alice",
+    "prev_message": 1000002
+}
+
+###
+POST http://127.0.0.1:9001/causal/messages HTTP/1.1
+Content-Type: application/json
+
+{
+    "author": "Alice",
+    "content": "First tweet from node 1"
+}
+
+###
+GET http://127.0.0.1:9002/causal/feed HTTP/1.1
+Content-Type: application/json
+
+
+
+
+###
+POST http://127.0.0.1:9001/causal/messages HTTP/1.1
+Content-Type: application/json
+
+{
+    "author": "Alice",
+    "content": "Second tweet here"
+}
+
+###
+POST http://127.0.0.1:9003/causal/messages HTTP/1.1
+Content-Type: application/json
+
+{
+    "author": "Carlo",
+    "content": "First tweet from node 3"
+}
